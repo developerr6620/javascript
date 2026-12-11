@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        class Node {
+            constructor(data) {
+                this.data = data;
+                this.next = null;
+            }
+        }
+        let head = null;
+        let tail = null;
+        let values = [7, 12, 5, 20];
+        for (const value of values) {
+            let newNode = new Node(value);
+            if (head == null) {
+                head = newNode
+            }
+            else {
+                tail.next = newNode;
+            }
+            tail = newNode;
+        }
+        console.log(head);
+    </script>
+</body>
+
+</html>
