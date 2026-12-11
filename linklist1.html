@@ -29,6 +29,200 @@
             tail = newNode;
         }
         console.log(head);
+
+        let head1 = {
+            data: 10,
+            next: {
+                data: 20,
+                next: {
+                    data: 30,
+                    next: {
+                        data: 40,
+                        next: null
+                    }
+                }
+            }
+        }
+
+        console.log(head1);
+
+        //tRAVARSE THE lOOP
+        let current = head;
+        while (current !== null) {
+            console.log(current.data);
+            current = current.next;
+        }
+
+        //Insert at the begining
+        let newNode = {
+            data: 5,
+            next: null
+        };
+        current = head1;
+        newNode.next = current;
+        head1 = newNode;
+        console.log(head1);
+
+        //Inset at the end of the Node
+        let lastNode = {
+            data: 50,
+            next: null
+        };
+
+        if (head1 == null) {
+            head1 = lastNode;
+        }
+        else {
+            current = head1;
+            while (current.next !== null) {
+                current = current.next;
+            }
+            current.next = lastNode;
+        }
+        console.log(head1);
+
+        //Insert at Middle Position
+
+        let middleNode = {
+            data: 25,
+            next: null
+        };
+
+        let slow = head1;
+        let fast = head1;
+
+        if (head1 === null) {
+            head1 = middleNode;
+        } else {
+            while (fast != null && fast.next != null && fast.next.next != null) {
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+
+            middleNode.next = slow.next;
+            slow.next = middleNode;
+        }
+
+        console.log(head1);
+
+
+        // Insert at any position (counting from 0)
+        let anyPos = {
+            data: 35,
+            next: null
+        };
+
+        let position = 5;
+
+        if (!Number.isInteger(position) || position < 0) {
+            console.log("Invalid position");
+        } else if (position === 0) {
+            anyPos.next = head1;
+            head1 = anyPos;
+        } else {
+            current = head1;
+
+            for (let i = 0; i < position - 1 && current !== null; i++) {
+                current = current.next;
+            }
+
+            if (current === null) {
+                console.log("Position beyond the end of the list");
+            } else {
+                anyPos.next = current.next;
+                current.next = anyPos;
+            }
+        }
+
+        console.log(head1);
+
+        // Delete the first node
+
+        if (head1 !== null) {
+            current = head1.next;
+            head1 = current;
+        }
+        console.log(head1);
+
+        //Delete a node at a specific position (counting from 0)
+        position = 2;
+        current = head1;
+        for (let i = 0; i < position - 1; i++) {
+            current = current.next; // 20
+        }
+        current.next = current.next.next;
+        console.log(head1);
+
+        //AI COde
+        position = 2;
+
+        if (head1 !== null && position >= 0) {
+
+            if (position === 0) {
+                head1 = head1.next;
+            } else {
+                current = head1;
+
+                for (let i = 0; i < position - 1 && current !== null; i++) {
+                    current = current.next;
+                }
+
+                if (current !== null && current.next !== null) {
+                    current.next = current.next.next;
+                }
+            }
+        }
+
+        console.log(head1);
+
+        //Delete at the last position
+        current = head1;
+        while (current.next.next != null) {
+            current = current.next;
+        }
+        current.next = null; // Delete the last node
+        console.log(head1);
+
+
+        //AI COde
+        if (head1 !== null) {
+
+            if (head1.next === null) {
+                head1 = null;
+            } else {
+                current = head1;
+
+                while (current.next.next !== null) {
+                    current = current.next;
+                }
+
+                current.next = null;
+            }
+        }
+
+        console.log(head1);
+
+        current = head1;
+        let count = 0;
+
+        while (current !== null) {
+            if (current.data === 30) {
+                break;
+            }
+
+            current = current.next;
+            count++;
+        }
+
+        if (current !== null) {
+            console.log("Position of node with data 30 is: " + count);
+        } else {
+            console.log("Not Found");
+        }
+
+
+
+
     </script>
 </body>
 
