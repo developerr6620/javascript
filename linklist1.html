@@ -68,11 +68,17 @@
             data: 50,
             next: null
         };
-        current = head1;
-        while (current.next !== null) {
-            current = current.next;
+
+        if (head1 == null) {
+            head1 = lastNode;
         }
-        current.next = lastNode;
+        else {
+            current = head1;
+            while (current.next !== null) {
+                current = current.next;
+            }
+            current.next = lastNode;
+        }
         console.log(head1);
 
         //Insert at Middle Position
@@ -81,28 +87,52 @@
             data: 25,
             next: null
         };
+
         let slow = head1;
         let fast = head1;
-        while (fast != null && fast.next != null && fast.next.next != null) {
-            slow = slow.next;
-            fast = fast.next.next;
+
+        if (head1 === null) {
+            head1 = middleNode;
+        } else {
+            while (fast != null && fast.next != null && fast.next.next != null) {
+                slow = slow.next;
+                fast = fast.next.next;
+            }
+
+            middleNode.next = slow.next;
+            slow.next = middleNode;
         }
-        middleNode.next = slow.next;
-        slow.next = middleNode;
+
         console.log(head1);
 
-        //insert at any position
+
+        // Insert at any position (counting from 0)
         let anyPos = {
             data: 35,
             next: null
         };
+
         let position = 5;
-        current = head1;
-        for (let i = 0; i < position - 1; i++) {
-            current = current.next;
+
+        if (!Number.isInteger(position) || position < 0) {
+            console.log("Invalid position");
+        } else if (position === 0) {
+            anyPos.next = head1;
+            head1 = anyPos;
+        } else {
+            current = head1;
+
+            for (let i = 0; i < position - 1 && current !== null; i++) {
+                current = current.next;
+            }
+
+            if (current === null) {
+                console.log("Position beyond the end of the list");
+            } else {
+                anyPos.next = current.next;
+                current.next = anyPos;
+            }
         }
-        anyPos.next = current.next;
-        current.next = anyPos;
 
         console.log(head1);
     </script>
