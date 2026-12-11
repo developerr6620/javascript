@@ -76,7 +76,7 @@
         console.log(head1);
 
         //Insert at Middle Position
-        
+
         let middleNode = {
             data: 25,
             next: null
@@ -91,6 +91,20 @@
         slow.next = middleNode;
         console.log(head1);
 
+        //insert at any position
+        let anyPos = {
+            data: 35,
+            next: null
+        };
+        let position = 5;
+        current = head1;
+        for (let i = 0; i < position - 1; i++) {
+            current = current.next;
+        }
+        anyPos.next = current.next;
+        current.next = anyPos;
+
+        console.log(head1);
     </script>
 </body>
 
