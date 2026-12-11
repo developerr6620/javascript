@@ -53,6 +53,15 @@
             current = current.next;
         }
 
+        //Insert at the begining
+        let newNode = {
+            data: 5,
+            next: null
+        };
+        current = head1;
+        newNode.next = current;
+        head1 = newNode;
+        console.log(head1);
     </script>
 </body>
 
