@@ -144,6 +144,63 @@
         }
         console.log(head1);
 
+        //Delete a node at a specific position (counting from 0)
+        position = 2;
+        current = head1;
+        for (let i = 0; i < position - 1; i++) {
+            current = current.next; // 20
+        }
+        current.next = current.next.next;
+        console.log(head1);
+
+        //AI COde
+        let position = 2;
+
+        if (head1 !== null && position >= 0) {
+
+            if (position === 0) {
+                head1 = head1.next;
+            } else {
+                current = head1;
+
+                for (let i = 0; i < position - 1 && current !== null; i++) {
+                    current = current.next;
+                }
+
+                if (current !== null && current.next !== null) {
+                    current.next = current.next.next;
+                }
+            }
+        }
+
+        console.log(head1);
+
+        //Delete at the last position
+        current = head1;
+        while (current.next.next != null) {
+            current = current.next;
+        }
+        current.next = null; // Delete the last node
+        console.log(head1);
+
+
+        //AI COde
+        if (head1 !== null) {
+
+            if (head1.next === null) {
+                head1 = null;
+            } else {
+                current = head1;
+
+                while (current.next.next !== null) {
+                    current = current.next;
+                }
+
+                current.next = null;
+            }
+        }
+
+        console.log(head1);
 
     </script>
 </body>
