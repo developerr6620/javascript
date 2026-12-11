@@ -154,7 +154,7 @@
         console.log(head1);
 
         //AI COde
-        let position = 2;
+        position = 2;
 
         if (head1 !== null && position >= 0) {
 
@@ -201,6 +201,27 @@
         }
 
         console.log(head1);
+
+        current = head1;
+        let count = 0;
+
+        while (current !== null) {
+            if (current.data === 30) {
+                break;
+            }
+
+            current = current.next;
+            count++;
+        }
+
+        if (current !== null) {
+            console.log("Position of node with data 30 is: " + count);
+        } else {
+            console.log("Not Found");
+        }
+
+
+
 
     </script>
 </body>
