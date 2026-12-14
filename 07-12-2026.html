@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        // let node = {
+        //     data: 10,
+        //     next: {
+        //         data: 20,
+        //         next: {
+        //             data: 30,
+        //             next: {
+        //                 data: 40,
+        //                 next: null
+        //             }
+        //         }
+        //     }
+        // };
+        // console.log(node);
+
+        // let current = node;
+        // let count = 0;
+        // while (current !== null) {
+        //     console.log(current.data);
+        //     count++;
+        //     current = current.next;
+        // }
+        // console.log("Total nodes:", count);
+        // let foundVal = false;
+        // current = node; // Reset current to the head of the list
+        // while (current !== null && current.data !== 20) {
+        //     current = current.next;
+        // }
+        // if (current !== null && current.data === 20) {
+        //     foundVal = true;
+        // }
+        // else {
+        //     foundVal = false;
+        // }
+
+        // console.log("Found value", current.data + ":", foundVal);
+
+        // let beg = {
+        //     data: 5,
+        //     next: null
+        // }
+        // beg.next = node;
+        // node = beg;
+        // console.log(node);
+
+        // let last = {
+        //     data: 50,
+        //     next: null
+        // }
+        // while (current.next !== null) {
+        //     current = current.next;
+
+        // }
+        // current.next = last;
+        // console.log(node);
+
+        let node = {
+            data: 10,
+            next: {
+                data: 20,
+                next: {
+                    data: 30,
+                    next: {
+                        data: 40,
+                        next: {
+                            data: 50,
+                            next: {
+                                data: 60,
+                                next: {
+                                    data: 70,
+                                    next: {
+                                        data: 50,
+                                        next: {
+                                            data: 60,
+                                            next: null
+
+                                        }
+                                    }
+                                }
+
+                            }
+                        }
+
+                    }
+                }
+            }
+        };
+
+        // Middle node found 
+        let slow = node;
+        let fast = node;
+        while (fast !== null && fast.next !== null && fast.next.next !== null) {
+            slow = slow.next; //20//30//40
+            fast = fast.next.next; // 30//50//70
+        }
+        console.log("Middle node is", slow.data);
+
+        // let slow1 = node
+        // let fast1 = node;
+        // while (fast1 !== null && fast1.next !== null) {
+        //     slow1 = slow1.next;
+        //     fast1 = fast1.next.next;
+        //     if (slow1 === fast1) {
+        //         console.log("Circular linked list detected");
+        //         break;
+        //     }
+        // }
+
+
+        // node = node.next;
+
+        // console.log("After deletion:");
+
+        // let current = node;
+
+        // while (current !== null) {
+        //     console.log(current.data);
+        //     current = current.next;
+        // }
+        // current = node;
+        // while (current.next.next !== null) {
+        //     current = current.next;
+        // }
+        // current.next = null;
+        // console.log(node);
+
+        // let current = node;
+        // while (current.next.next !== null) {
+        //     current = current.next;
+        //     console.log(current.data);
+        // }
+        // console.log("middle value is", current.data);
+
+        //     let current = node;
+        //     let anyPosNode = {
+        //         data: 55,
+        //         next: null
+        //     };
+        //     let pos = 5;
+        //     for (let i = 0; i < pos - 1; i++) {
+        //         current = current.next;
+        //     }
+        //    anyPosNode.next = current.next;
+        //     current.next = anyPosNode;
+
+        //     console.log(node);
+
+    </script>
+</body>
+
+</html>
