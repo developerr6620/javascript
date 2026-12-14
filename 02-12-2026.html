@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let head = {
+            value: 20,
+            next: {
+                value: 30,
+                next: null
+            }
+        };
+        let newNode = {
+            value: 10,
+            next: null
+        };
+
+        newNode.next = head;
+        head = newNode;
+        console.log(head);
+
+        let middleNode = {
+            value: 15,
+            next: null
+        };
+
+        middleNode.next = head.next;
+        head.next = middleNode;
+        console.log(head);
+
+        let newPost = {
+            value: 25,
+            next: null
+        };
+
+        let current = head; 
+
+       while(current.value !== 20){
+        current = current.next;
+       }
+       newPost.next = current.next;
+       current.next = newPost;
+       console.log(head);
+
+        let lastNode = {
+            value: 40,
+            next: null
+        }; 
+        current = head;
+        while(current.next !== null){
+            current = current.next;
+        }
+        current.next = lastNode;
+        console.log(head);  
+
+        let position = 3; // Example position to insert a new node
+        let newPositionNode = {
+            value: 35,
+            next: null
+        };
+
+        current = head;
+        for(let i = 1; i < position - 1; i++){
+            current = current.next;
+        }
+        newPositionNode.next = current.next;
+        current.next = newPositionNode;
+        console.log(head);
+
+    </script>
+</body>
+
+</html>
